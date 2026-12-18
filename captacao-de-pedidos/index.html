@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>MVP — Captação de Pedidos | SomnIAs</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#fff; --surface-2:#e9eef1; --ink:#12242f; --ink-soft:#44586a;
+  --line:#d3dde3; --accent:#0c6b5f; --accent-strong:#084f46; --accent-tint:#e2f0ec;
+  --amber:#b45309; --amber-tint:#fdf1e0; --red:#b3261e; --red-tint:#fdeceb;
+  --shadow:0 10px 30px rgba(18,36,47,.08); color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c141a;--surface:#14212b;--surface-2:#1a2a36;--ink:#e9eff3;--ink-soft:#a7b8c4;
+  --line:#2b3d4a;--accent:#3ec2ab;--accent-strong:#7ad8c6;--accent-tint:#14332e;
+  --amber:#e8a34c;--amber-tint:#33240f;--red:#f2b8b5;--red-tint:#3a1a18;--shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Archivo","Public Sans",sans-serif;line-height:1.12;margin:0}
+p{margin:0}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+.hero{padding:52px 0 36px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+.hero h1{font-size:clamp(2.2rem,6.5vw,3.9rem);font-weight:800;letter-spacing:-.015em;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:20px;font-size:clamp(1.05rem,2.4vw,1.26rem);color:var(--ink-soft);max-width:60ch}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+@media(max-width:640px){.hero-stats{grid-template-columns:1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.stat .big{font:800 1.9rem "Archivo",sans-serif;color:var(--accent)}
+.stat .big.warn{color:var(--amber)}
+.stat p{color:var(--ink-soft);font-size:.95rem;margin-top:4px}
+section{padding:42px 0}
+.section-head{margin-bottom:26px;max-width:680px}
+.section-head h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.01em}
+.section-head p{margin-top:10px;color:var(--ink-soft);font-size:1.05rem}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.demo-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.demo-top .lbl{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:600;font-size:.92rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.chip.on{color:#06231e}}
+.steps-bar{display:flex;flex-wrap:wrap;gap:6px;padding:16px 16px 0}
+.sbar{flex:1 1 120px;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:.86rem;font-weight:600;color:var(--ink-soft);background:var(--surface)}
+.sbar .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--surface-2);color:var(--ink-soft);font:800 .85rem "Archivo",sans-serif}
+.sbar.on{border-color:var(--accent);color:var(--ink);background:var(--accent-tint)}
+.sbar.on .n{background:var(--accent);color:#fff}
+.sbar.done .n{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.sbar.on .n,.sbar.done .n{color:#06231e}}
+.stage{padding:22px 16px 8px}
+.stage h3{font-size:1.25rem;font-weight:700}
+.stage .sub{color:var(--ink-soft);margin-top:6px;max-width:64ch}
+.raw{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.raw-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;background:var(--surface-2);font-size:.85rem;font-weight:600}
+.raw-head .via{color:var(--amber);text-transform:uppercase;letter-spacing:.05em;font-size:.74rem;font-weight:700}
+.raw-body{padding:16px;font-family:"IBM Plex Mono",monospace;font-size:.94rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.items{margin-top:18px;display:grid;gap:12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:16px}
+.item.need{border-color:var(--amber);background:var(--amber-tint)}
+.item.ok{border-color:var(--accent)}
+.item-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.item .orig{font-family:"IBM Plex Mono",monospace;font-size:.9rem;color:var(--ink-soft)}
+.item .arrow{color:var(--accent);font-weight:700}
+.item .prod{font-weight:700;font-size:1.05rem}
+.item .code{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--ink-soft)}
+.conf{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.conf.hi{background:var(--accent-tint);color:var(--accent)}
+.conf.lo{background:var(--amber-tint);color:var(--amber);border:1px solid var(--amber)}
+.item .why{margin-top:8px;color:var(--ink-soft);font-size:.94rem}
+.opts{margin-top:12px;display:grid;gap:8px}
+.opt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-tint)}
+.opt .code{margin-left:auto}
+.stock{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.stock.in{background:var(--accent-tint);color:var(--accent)}
+.stock.out{background:var(--red-tint);color:var(--red)}
+.demo-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 16px 22px}
+.btn{appearance:none;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:1rem;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-strong)}
+@media (prefers-color-scheme:dark){.btn-primary{color:#06231e}.btn-primary:hover{color:#06231e}}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.foot-note{color:var(--ink-soft);font-size:.92rem}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.96rem}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
+td .code{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--ink-soft)}
+@media(max-width:640px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:12px;padding:8px 4px;margin-bottom:12px}
+  td{border-bottom:0;padding:6px 12px}
+  td::before{content:attr(data-l);display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
+}
+.buy-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:640px){.buy-fields{grid-template-columns:1fr}}
+.buy-fields label{font-size:.82rem;font-weight:600;color:var(--ink-soft);display:grid;gap:5px}
+.buy-fields input{font:inherit;padding:11px 12px;min-height:46px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);width:100%}
+.done-box{margin-top:18px;border:1px solid var(--accent);background:var(--accent-tint);border-radius:12px;padding:18px}
+.done-box h4{margin:0 0 6px;font:700 1.1rem "Archivo",sans-serif}
+.done-box p{color:var(--ink-soft)}
+.os-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.integration-note{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.96rem}
+.integration-note b{color:var(--ink)}
+.chain{display:grid;gap:0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent-tint);color:var(--accent);font:800 1rem "Archivo",sans-serif;margin-bottom:12px}
+.step h3{font-size:1.18rem;font-weight:700;margin-bottom:7px}
+.step p{color:var(--ink-soft);font-size:.99rem}
+.step.key{border-color:var(--accent);background:var(--accent-tint)}
+.step.key .num{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.step.key .num{color:#06231e}}
+.connector{display:flex;justify-content:center;color:var(--accent);padding:4px 0}
+.connector svg{width:22px;height:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.scope{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.scope h3{font-size:1.15rem;font-weight:700;margin-bottom:14px}
+.scope ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.scope li{display:grid;grid-template-columns:24px 1fr;gap:10px;color:var(--ink-soft)}
+.scope li b{color:var(--ink)}
+.scope svg{width:20px;height:20px;margin-top:2px}
+.scope .yes{color:var(--accent)} .scope .no{color:var(--amber)}
+.position{background:var(--accent-tint);border:1px solid var(--accent);border-radius:16px;padding:30px 26px}
+.position h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:700;max-width:26ch}
+.position p{margin-top:12px;color:var(--ink-soft);max-width:66ch}
+.position .routes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:720px){.position .routes{grid-template-columns:1fr}}
+.route{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.route h3{font-size:1.05rem;margin-bottom:6px}
+.route p{margin:0;font-size:.96rem}
+.route .tag{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+footer{padding:36px 0 48px;color:var(--ink-soft);font-size:.92rem;border-top:1px solid var(--line);margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-meta"><span>MVP · Captação de pedidos</span><span>Ship supply</span><span>Proposta Somnis</span></div>
+  <h1>Pedido bagunçado entra. <em>Pedido pronto</em> sai.</h1>
+  <p class="lede">O navio pede do jeito dele — e-mail em inglês, foto pelo WhatsApp, ligação, texto em outro idioma. Hoje alguém traduz, interpreta e redigita tudo isso até virar pedido no ERP. O MVP faz essa tradução: capta o pedido como ele chega, interpreta com o SomnIAs — o sistema inteligente da Somnis —, casa com o cadastro de produtos e entrega a ordem de serviço de separação pronta — sem exigir que o cliente mude o jeito de pedir e sem substituir o ERP.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="big warn">2–3 / dia</div><p>É o teto atual de clientes com nota emitida. Não é falta de demanda: é retrabalho, falha e redigitação.</p></div>
+    <div class="stat"><div class="big">Qualquer formato</div><p>E-mail, foto, áudio ou texto, em português, inglês ou outra língua — numa caixa de entrada única.</p></div>
+    <div class="stat"><div class="big">Zero redigitação</div><p>O pedido sai interpretado pelo SomnIAs e casado com o cadastro, pronto para a ordem de serviço de separação e para a integração com o ERP.</p></div>
+  </div>
+</header>
+
+<section id="demo-sec">
+  <div class="section-head">
+    <h2>Veja o MVP funcionando</h2>
+    <p>Protótipo navegável com pedidos de exemplo. Escolha um pedido, veja o SomnIAs interpretar, resolva as dúvidas do de-para e gere a ordem de serviço de separação como a equipe faria no dia a dia.</p>
+  </div>
+  <div class="demo">
+    <div class="demo-top">
+      <span class="lbl">Pedido de exemplo</span>
+      <button class="chip on" data-order="0">E-mail em inglês</button>
+      <button class="chip" data-order="1">Foto / WhatsApp</button>
+      <button class="chip" data-order="2">Texto em espanhol</button>
+    </div>
+    <div class="steps-bar" id="stepsBar"></div>
+    <div class="stage" id="stage"></div>
+    <div class="demo-foot">
+      <button class="btn btn-ghost" id="backBtn">Voltar</button>
+      <button class="btn btn-primary" id="nextBtn">Interpretar com o SomnIAs</button>
+      <span class="foot-note" id="footNote"></span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Como o sistema vai ser</h2>
+    <p>Seis passos, do pedido como ele chega até a separação. A confirmação humana não é fraqueza do desenho — é o que protege a confiança nas primeiras semanas.</p>
+  </div>
+  <div class="chain">
+    <div class="step"><span class="num">1</span><h3>Captação</h3><p>O pedido entra como chegou — e-mail, foto, texto ou áudio encaminhado — numa caixa de entrada única. O cliente do navio não muda nada no jeito de pedir.</p></div>
+    <div class="connector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v16m0 0 6-6m-6 6-6-6"/></svg></div>
+    <div class="step"><span class="num">2</span><h3>Interpretação com o SomnIAs</h3><p>O SomnIAs, sistema inteligente da Somnis, lê o pedido em qualquer idioma e extrai itens, quantidades e observações. O texto original fica sempre ao lado, para conferência.</p></div>
+    <div class="connector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v16m0 0 6-6m-6 6-6-6"/></svg></div>
+    <div class="step key"><span class="num">3</span><h3>De-para de produtos, com confirmação humana</h3><p>Cada item é casado com o cadastro do ERP — mesmo abreviado e com duplicidades — mostrando o nível de confiança. Quando há dúvida, a pessoa escolhe entre as opções. Erro de produto é o que mata a confiança na primeira semana; por isso a dúvida nunca passa sozinha.</p></div>
+    <div class="connector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v16m0 0 6-6m-6 6-6-6"/></svg></div>
+    <div class="step"><span class="num">4</span><h3>Ordem de serviço de separação</h3><p>Lista limpa: produto entendido, quantidade, o que tem em estoque e o que precisa comprar fora. O sistema gera a ordem de serviço em PDF de separação em estoque, para a equipe separar e conferir item a item sem ninguém redigitar — e esse fluxo já deixa a porta aberta para evoluir para um WMS.</p></div>
+    <div class="connector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v16m0 0 6-6m-6 6-6-6"/></svg></div>
+    <div class="step"><span class="num">5</span><h3>Compra fora registrada no fluxo</h3><p>Pedido fora de estoque é parte do negócio, não exceção. O que foi comprado no comércio local entra com lote, validade e marca capturados na hora — não de memória.</p></div>
+    <div class="connector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v16m0 0 6-6m-6 6-6-6"/></svg></div>
+    <div class="step"><span class="num">6</span><h3>O SomnIAs aprende o de-para</h3><p>Cada confirmação alimenta o dicionário de equivalências do SomnIAs — descrição do cliente → produto do cadastro. Ele erra menos a cada semana, e o cadastro duplicado deixa de travar a operação.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Escopo do MVP, sem letra miúda</h2>
+    <p>O MVP prova uma coisa: sair do teto de 2–3 clientes por dia. O resto é fase seguinte, nomeada desde já.</p>
+  </div>
+  <div class="two">
+    <div class="scope">
+      <h3>Entra no MVP</h3>
+      <ul>
+        <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>Captação multiformato</b> — e-mail, foto, texto e áudio em vários idiomas.</span></li>
+        <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>Interpretação com o SomnIAs</b> — sistema inteligente da Somnis — com o original ao lado para conferência.</span></li>
+        <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>De-para com confiança visível</b> e confirmação humana nas dúvidas.</span></li>
+        <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>Ordem de serviço de separação em PDF</b> — separação em estoque com estoque × compra fora, lote, validade e marca, pronta para separar e conferir.</span></li>
+        <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>Integração com o ERP (ou Excel)</b> — o pedido pronto entra sem redigitação.</span></li>
+      </ul>
+    </div>
+    <div class="scope">
+      <h3>Fica para depois</h3>
+      <ul>
+        <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>Emissão de nota fiscal</b>, inclusive multilíngue — gap aberto. Quem emite continua sendo o ERP; o SomnIAs entrega o pedido pronto para a nota sair, sem assumir a responsabilidade fiscal.</span></li>
+        <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>Substituir o ERP</b> ou mexer no cadastro dele sem acordo. Estoque, fiscal e financeiro continuam onde estão.</span></li>
+        <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>Portal do cliente com catálogo</b> — é a Fase 2 desenhada abaixo, não entra no escopo nem no orçamento do MVP.</span></li>
+        <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>WMS completo</b> — endereçamento, conferência e inventário. A ordem de serviço de separação em PDF já deixa essa evolução preparada, se fizer sentido depois.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Fase 2: portal do cliente, com o SomnIAs como porta alternativa</h2>
+    <p>Depois que a captação inteligente provar valor, o cliente cadastrado passa a pedir também pelo portal — em português, inglês e espanhol. Quem não encontrar o produto, ou preferir pedir do seu jeito, não fica travado: usa o SomnIAs na mesma tela.</p>
+  </div>
+  <div class="hero-stats" style="margin-top:0">
+    <div class="stat"><div class="big">Catálogo com busca</div><p>Produtos separados por seções, com pesquisa por nome e escolha de quantidades — o cliente monta o pedido na tela, sem depender de e-mail.</p></div>
+    <div class="stat"><div class="big">Não achou? SomnIAs</div><p>Na mesma página: “não encontrou seu produto ou quer pedir de outro jeito? Envie do seu jeito” — texto livre, foto da lista, e-mail ou WhatsApp. O SomnIAs interpreta e o pedido cai no mesmo fluxo de confirmação.</p></div>
+    <div class="stat"><div class="big">Telefone assistido</div><p>Quem pede por telefone não fica fora: o atendente abre o mesmo portal e monta o pedido pelo cliente, com o mesmo catálogo, a mesma busca e o mesmo SomnIAs.</p></div>
+  </div>
+  <p style="margin-top:18px">As três portas — catálogo, SomnIAs e telefone assistido — entregam no mesmo lugar: pedido confirmado, ordem de serviço de separação e integração com o ERP (ou Excel). A Fase 2 é visão de evolução, apresentada desde já para o desenho não nascer torto; o MVP continua sendo a captação inteligente.</p>
+</section>
+
+<section>
+  <div class="position">
+    <h2>Uma camada antes do ERP. Não um ERP novo.</h2>
+    <p>O SomnIAs capta e traduz o pedido e entrega pronto para o ERP emitir. Quem hoje é dono de estoque, fiscal e financeiro continua sendo. O caminho principal é a integração com o ERP — e o MVP não depende dela para começar a provar valor.</p>
+    <div class="routes">
+      <div class="route"><span class="tag">Caminho principal</span><h3>Integração com o ERP</h3><p>O pedido pronto entra direto no ERP, sem redigitação, pelo canal que ele oferecer — API ou acesso combinado com o TI. Estoque, fiscal e financeiro continuam onde estão.</p></div>
+      <div class="route"><span class="tag">Alternativa</span><h3>Integração via Excel</h3><p>Se o ERP não oferecer integração, a mesma entrega sai em Excel, no padrão de importação. Não toca no banco de dados, não depende de permissão de ninguém e já elimina a redigitação.</p></div>
+    </div>
+    <p class="integration-note"><b>Observação:</b> a integração pode ser via Excel se o ERP não oferecer integração.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Como se mede se funcionou</h2>
+    <p>Dois números, antes e depois: clientes com nota emitida por dia e tempo da equipe por pedido, da chegada até a ordem de serviço de separação. Se o teto de 2–3 não subir, o MVP não cumpriu o papel — e isso fica visível na primeira semana.</p>
+  </div>
+  <div class="hero-stats" style="margin-top:0">
+    <div class="stat"><div class="big warn">Hoje: 2–3</div><p>Clientes com nota emitida por dia, com tradução e redigitação manuais.</p></div>
+    <div class="stat"><div class="big">Meta do MVP</div><p>Romper o teto atendendo os pedidos que já chegam — cada cliente a mais é receita que hoje não entra.</p></div>
+    <div class="stat"><div class="big">Prova rápida</div><p>Pedidos reais de exemplo bastam para validar a interpretação antes de qualquer compromisso maior.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>MVP de captação de pedidos — proposta Somnis, com o SomnIAs, sistema inteligente da Somnis. Os pedidos exibidos no protótipo são exemplos ilustrativos; o desenho final é validado com pedidos reais, do jeito que chegam hoje.</p>
+  <p style="margin-top:10px"><b>Observação:</b> a integração com o ERP pode ser via Excel se o ERP não oferecer integração.</p>
+</footer>
+</div>
+
+<script>
+var ORDERS = [
+  {
+    via: "E-mail · inglês", from: "MV Aurora — Chief Steward", subject: "Provision order — Santos anchorage",
+    raw: "Dear Sirs,\n\nPlease supply the following before departure:\n\n- 40 kg chicken breast, frozen\n- 25 kg rice, long grain\n- 12 x cooking oil 900ml\n- 6 cases mineral water 500ml (24 bottles each)\n- 1 trash bin 60L with pedal, stainless\n\nKindly confirm prices and delivery time.\nRegards, Chief Steward",
+    items: [
+      {orig:"40 kg chicken breast, frozen", qty:"40 kg", conf:97, stock:true,
+       match:{code:"10234", name:"PEITO FRANGO CONG KG"}, why:"Tradução direta e cadastro único."},
+      {orig:"25 kg rice, long grain", qty:"25 kg", conf:94, stock:true,
+       match:{code:"10451", name:"ARROZ TP1 5KG"}, why:"Casado com o pacote de 5 kg — 5 pacotes."},
+      {orig:"12 x cooking oil 900ml", qty:"12 un", conf:88, stock:true,
+       match:{code:"10777", name:"OLEO SOJA 900ML"}, why:"“Cooking oil” costuma ser óleo de soja neste cadastro."},
+      {orig:"6 cases mineral water 500ml", qty:"6 cx", conf:71, stock:true,
+       why:"Dois cadastros parecidos — um é caixa com 12, outro com 24. O pedido diz 24 garrafas por caixa.",
+       options:[{code:"10902", name:"AGUA MIN 500ML CX C/12"},{code:"10915", name:"AGUA MIN 500ML CX C/24"}]},
+      {orig:"1 trash bin 60L with pedal, stainless", qty:"1 un", conf:96, stock:false,
+       match:{code:"—", name:"Lixeira inox 60L com pedal (comprar fora)"}, why:"Fora do estoque: entra na lista de compra local, com lote/marca registrados na chegada."}
+    ]
+  },
+  {
+    via: "Foto / WhatsApp · português", from: "Navio atracado — cozinheiro", subject: "Foto da lista escrita à mão (transcrita pelo SomnIAs)",
+    raw: "[foto da lista]\n\n- café 10 pct\n- açúcar 20 kg\n- leite cx 15\n- detergente 1 cx\n- mochila preta p/ tripulante 2 un\n- pilha AA 40 un",
+    items: [
+      {orig:"café 10 pct", qty:"10 pct", conf:74, stock:true,
+       why:"Cadastro tem café em pó 500g e café solúvel. A foto não diz qual.",
+       options:[{code:"20110", name:"CAFE PO 500G"},{code:"20118", name:"CAFE SOLUVEL 200G"}]},
+      {orig:"açúcar 20 kg", qty:"20 kg", conf:95, stock:true,
+       match:{code:"20240", name:"ACUCAR REF 1KG"}, why:"20 pacotes de 1 kg."},
+      {orig:"leite cx 15", qty:"15 cx", conf:69, stock:true,
+       why:"“Leite cx” pode ser caixa de leite UHT (12×1L) ou leite avulso. Duplicidade no cadastro.",
+       options:[{code:"20331", name:"LEITE UHT INT 1L CX C/12"},{code:"20332", name:"LEITE UHT INT 1L UN"}]},
+      {orig:"detergente 1 cx", qty:"1 cx", conf:92, stock:true,
+       match:{code:"20405", name:"DETERG LIQ 500ML CX C/24"}, why:"Cadastro único para caixa."},
+      {orig:"mochila preta p/ tripulante 2 un", qty:"2 un", conf:97, stock:false,
+       match:{code:"—", name:"Mochila preta (comprar fora)"}, why:"Fora do estoque: compra local com registro de marca."},
+      {orig:"pilha AA 40 un", qty:"40 un", conf:90, stock:true,
+       match:{code:"20560", name:"PILHA AA C/4"}, why:"10 cartelas de 4."}
+    ]
+  },
+  {
+    via: "Texto · espanhol", from: "Buque mercante — proveedor", subject: "Pedido de provisiones",
+    raw: "Buenas tardes,\n\nNecesitamos para mañana:\n\n- 30 kg de carne molida\n- 15 kg de papas\n- 10 docenas de huevos\n- 8 paquetes de fideos spaghetti\n- 2 cajas de guantes descartables talle M\n\nGracias.",
+    items: [
+      {orig:"30 kg de carne molida", qty:"30 kg", conf:96, stock:true,
+       match:{code:"30112", name:"CARNE MOIDA CONG KG"}, why:"Tradução direta."},
+      {orig:"15 kg de papas", qty:"15 kg", conf:93, stock:true,
+       match:{code:"30220", name:"BATATA LAVADA KG"}, why:"“Papas” = batata."},
+      {orig:"10 docenas de huevos", qty:"10 dz", conf:95, stock:true,
+       match:{code:"30305", name:"OVO BRANCO DZ"}, why:"10 dúzias."},
+      {orig:"8 paquetes de fideos spaghetti", qty:"8 pct", conf:91, stock:true,
+       match:{code:"30418", name:"MACARRAO ESPAGUETE 500G"}, why:"“Fideos” = macarrão."},
+      {orig:"2 cajas de guantes descartables talle M", qty:"2 cx", conf:72, stock:false,
+       why:"Luva descartável não está no cadastro — compra fora. Confirmar o tipo antes de comprar.",
+       options:[{code:"—", name:"Luva descartável látex M (comprar fora)"},{code:"—", name:"Luva descartável vinil M (comprar fora)"}]}
+    ]
+  }
+];
+var STEPS = ["Pedido chega","SomnIAs interpreta","De-para + confirmação","Ordem de serviço de separação"];
+var NEXT = ["Interpretar com o SomnIAs","Casar com o cadastro","Gerar ordem de serviço de separação","Integração com o ERP (ou Excel)"];
+var orderIdx = 0, step = 0, choices = {};
+var stage = document.getElementById('stage');
+var stepsBar = document.getElementById('stepsBar');
+var nextBtn = document.getElementById('nextBtn');
+var backBtn = document.getElementById('backBtn');
+var footNote = document.getElementById('footNote');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function pending(){ var o=ORDERS[orderIdx], n=0;
+  o.items.forEach(function(it,i){ if(it.options && choices[orderIdx+'-'+i]===undefined) n++; }); return n; }
+function chosen(it,i){ if(it.match) return it.match; var c=choices[orderIdx+'-'+i]; return c!==undefined? it.options[c] : null; }
+function renderBar(){
+  stepsBar.innerHTML = STEPS.map(function(s,i){
+    var cls = i===step?'on':(i<step?'done':'');
+    return '<div class="sbar '+cls+'"><span class="n">'+(i<step?'✓':(i+1))+'</span>'+s+'</div>';
+  }).join('');
+}
+function render(){
+  renderBar();
+  var o = ORDERS[orderIdx], h = '';
+  backBtn.style.display = step===0 ? 'none' : '';
+  nextBtn.textContent = NEXT[step];
+  nextBtn.disabled = false; footNote.textContent = '';
+  if(step===0){
+    h = '<h3>1 · O pedido chega como ele é</h3><p class="sub">Ninguém pede para o navio mudar o formato. O pedido entra na caixa única do jeito que veio — com o original preservado.</p>'
+      + '<div class="raw"><div class="raw-head"><span class="via">'+esc(o.via)+'</span><span>'+esc(o.from)+'</span><span style="color:var(--ink-soft)">'+esc(o.subject)+'</span></div>'
+      + '<div class="raw-body">'+esc(o.raw)+'</div></div>';
+  }
+  if(step===1){
+    h = '<h3>2 · O SomnIAs interpreta e traduz</h3><p class="sub">O SomnIAs, sistema inteligente da Somnis, extrai itens, quantidades e observações em qualquer idioma. O texto original continua visível ao lado de cada item.</p><div class="items">'
+      + o.items.map(function(it){
+          return '<div class="item"><div class="item-top"><span class="orig">“'+esc(it.orig)+'”</span><span class="conf '+(it.conf>=85?'hi':'lo')+'">confiança '+it.conf+'%</span></div>'
+            + '<div class="why">Quantidade interpretada: <b>'+esc(it.qty)+'</b>. '+esc(it.why)+'</div></div>';
+        }).join('') + '</div>';
+  }
+  if(step===2){
+    var p = pending();
+    h = '<h3>3 · De-para com o cadastro — dúvida pede confirmação</h3><p class="sub">Item com confiança alta casa sozinho. Item ambíguo — cadastro duplicado, descrição abreviada — só avança quando uma pessoa escolhe. Cada escolha alimenta o dicionário e não se repete na semana seguinte.</p><div class="items">'
+      + o.items.map(function(it,i){
+          if(it.match){
+            return '<div class="item ok"><div class="item-top"><span class="orig">“'+esc(it.orig)+'” <span class="arrow">→</span> <span class="prod">'+esc(it.match.name)+'</span> <span class="code">cód. '+esc(it.match.code)+'</span></span><span class="conf hi">'+it.conf+'%</span></div>'
+              + '<span class="stock '+(it.stock?'in':'out')+'">'+(it.stock?'Em estoque':'Comprar fora')+'</span></div>';
+          }
+          var sel = choices[orderIdx+'-'+i];
+          return '<div class="item '+(sel===undefined?'need':'ok')+'"><div class="item-top"><span class="orig">“'+esc(it.orig)+'”</span><span class="conf lo">'+it.conf+'% — confirmar</span></div>'
+            + '<div class="why">'+esc(it.why)+'</div><div class="opts">'
+            + it.options.map(function(op,j){
+                return '<button class="opt'+(sel===j?' sel':'')+'" data-item="'+i+'" data-opt="'+j+'"><span>'+(sel===j?'✓ ':'')+esc(op.name)+'</span><span class="code">cód. '+esc(op.code)+'</span></button>';
+              }).join('')
+            + '</div><span class="stock '+(it.stock?'in':'out')+'">'+(it.stock?'Em estoque':'Comprar fora')+'</span></div>';
+        }).join('') + '</div>';
+    if(p>0){ nextBtn.disabled = true; footNote.textContent = p + (p===1?' item aguardando':' itens aguardando') + ' confirmação para avançar.'; }
+    else footNote.textContent = 'Tudo confirmado. O de-para aprendido fica salvo para os próximos pedidos.';
+  }
+  if(step===3){
+    var rows = o.items.map(function(it,i){
+      var c = chosen(it,i);
+      return '<tr><td data-l="Produto">'+esc(c.name)+' <span class="code">cód. '+esc(c.code)+'</span></td>'
+        + '<td data-l="Qtd.">'+esc(it.qty)+'</td>'
+        + '<td data-l="Origem"><span class="stock '+(it.stock?'in':'out')+'" style="margin:0">'+(it.stock?'Estoque':'Comprar fora')+'</span></td>'
+        + '<td data-l="Pedido original"><span class="code">“'+esc(it.orig)+'”</span></td></tr>';
+    }).join('');
+    var outside = o.items.filter(function(it){return !it.stock;});
+    h = '<h3>4 · Ordem de serviço de separação pronta</h3><p class="sub">Lista limpa para separar e conferir — sem redigitação. Gere o PDF de separação em estoque para a equipe trabalhar item a item; o que falta comprar fora já vem separado, e lote, validade e marca são registrados quando o produto chega. Esse fluxo é também a deixa natural para um WMS numa fase seguinte.</p>'
+      + '<table><thead><tr><th>Produto</th><th>Qtd.</th><th>Origem</th><th>Pedido original</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    if(outside.length){
+      h += '<div class="buy-fields">'
+        + '<label>Item comprado fora<input type="text" placeholder="'+esc(chosen(outside[0], o.items.indexOf(outside[0])).name)+'"></label>'
+        + '<label>Lote / validade<input type="text" placeholder="Ex.: L2026-118 · 03/2027"></label>'
+        + '<label>Marca<input type="text" placeholder="Marca comprada"></label></div>';
+    }
+    h += '<div class="os-actions"><button class="btn btn-ghost" id="pdfBtn" type="button">Gerar PDF de separação em estoque</button>'
+      + '<span class="foot-note">A ordem de serviço sai em PDF para separar e conferir — e deixa o caminho aberto para um WMS depois.</span></div>';
+    h += '<div class="done-box"><h4>Integração com o ERP (ou Excel)</h4><p>O pedido pronto entra no ERP por integração, sem redigitação. Estoque, fiscal e financeiro continuam no ERP; esta camada só captou e traduziu o pedido. Observação: se o ERP não oferecer integração, a mesma entrega pode ser feita via Excel.</p></div>';
+    footNote.textContent = 'Integração com o ERP; via Excel apenas se o ERP não oferecer integração.';
+  }
+  stage.innerHTML = h;
+  stage.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      choices[orderIdx+'-'+b.dataset.item] = parseInt(b.dataset.opt,10);
+      render();
+    });
+  });
+  var pdfBtn = document.getElementById('pdfBtn');
+  if(pdfBtn) pdfBtn.addEventListener('click', downloadSeparationPDF);
+}
+function pdfEsc(s){
+  return String(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')
+    .replace(/[^\x20-\x7E]/g,function(ch){
+      var code = ch.charCodeAt(0);
+      return code < 256 ? '\\' + ('000' + code.toString(8)).slice(-3) : '?';
+    });
+}
+function downloadSeparationPDF(){
+  var o = ORDERS[orderIdx];
+  var lines = [
+    {t:'ORDEM DE SERVIÇO DE SEPARAÇÃO', size:16, bold:true, gap:26},
+    {t:'Separação em estoque — gerada pelo SomnIAs (Somnis)', size:11, gap:22},
+    {t:'Origem do pedido: ' + o.via + ' — ' + o.from, size:11, gap:16},
+    {t:o.subject, size:11, gap:26}
+  ];
+  o.items.forEach(function(it,i){
+    var c = chosen(it,i);
+    lines.push({t:'[ ] ' + (i+1) + '. ' + c.name + '  (cód. ' + c.code + ')', size:12, bold:true, gap:17});
+    lines.push({t:'     Qtd.: ' + it.qty + '   |   ' + (it.stock ? 'Separar do estoque' : 'Comprar fora — registrar lote, validade e marca'), size:11, gap:15});
+    lines.push({t:'     Pedido original: "' + it.orig + '"', size:10, gap:22});
+  });
+  lines.push({t:'Conferido por: ______________________    Data: ____/____/________', size:11, gap:18});
+  var content = '', y = 800;
+  lines.forEach(function(l){
+    content += 'BT /' + (l.bold ? 'F2' : 'F1') + ' ' + l.size + ' Tf 48 ' + y + ' Td (' + pdfEsc(l.t) + ') Tj ET\n';
+    y -= l.gap;
+  });
+  var objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+    '<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream'
+  ];
+  var pdf = '%PDF-1.4\n', offsets = [];
+  objects.forEach(function(body,i){
+    offsets.push(pdf.length);
+    pdf += (i+1) + ' 0 obj\n' + body + '\nendobj\n';
+  });
+  var xref = pdf.length;
+  pdf += 'xref\n0 ' + (objects.length+1) + '\n0000000000 65535 f \n';
+  offsets.forEach(function(off){
+    pdf += ('0000000000' + off).slice(-10) + ' 00000 n \n';
+  });
+  pdf += 'trailer\n<< /Size ' + (objects.length+1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+  var blob = new Blob([pdf], {type:'application/pdf'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ordem-servico-separacao-estoque.pdf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);}, 2000);
+  footNote.textContent = 'PDF da ordem de serviço de separação gerado, pronto para separar e conferir.';
+}
+function downloadCSV(){
+  var o = ORDERS[orderIdx];
+  var lines = ['codigo;produto;quantidade;origem;pedido_original'];
+  o.items.forEach(function(it,i){
+    var c = chosen(it,i);
+    lines.push([c.code, c.name, it.qty, it.stock?'ESTOQUE':'COMPRAR_FORA', it.orig].join(';'));
+  });
+  var blob = new Blob(['\ufeff'+lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'integracao-erp-ou-excel.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);}, 2000);
+  footNote.textContent = 'Arquivo de integração gerado (Excel). No MVP real, a integração com o ERP é o caminho principal; o Excel entra se o ERP não oferecer integração.';
+}
+nextBtn.addEventListener('click', function(){
+  if(step<3){ step++; render(); }
+  else downloadCSV();
+});
+backBtn.addEventListener('click', function(){ if(step>0){ step--; render(); } });
+document.querySelectorAll('.chip').forEach(function(ch){
+  ch.addEventListener('click', function(){
+    document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+    ch.classList.add('on');
+    orderIdx = parseInt(ch.dataset.order,10); step = 0; render();
+  });
+});
+render();
+</script>
+</body>
+</html>
