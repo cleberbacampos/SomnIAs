@@ -217,7 +217,7 @@ footer{padding:36px 0 48px;color:var(--ink-soft);font-size:.92rem;border-top:1px
         <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>De-para com confiança visível</b> e confirmação humana nas dúvidas.</span></li>
         <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>Ordem de serviço de separação em PDF</b> — separação em estoque com estoque × compra fora, lote, validade e marca, pronta para separar e conferir.</span></li>
         <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>Integração via Excel</b> — o pedido pronto entra sem redigitação, se o ERP aceitar importação por planilha. Integração via API do ERP entra se a avaliação mostrar que é viável.</span></li>
-        <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>Confirmação ao cliente</b> — assim que o pedido é confirmado pela equipe, o cliente recebe por e-mail a confirmação do pedido, com os itens e quantidades entendidos. Ele sabe que o pedido entrou, sem precisar cobrar.</span></li>
+        <li><svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5 9.5 18 20 6"/></svg><span><b>Confirmação de recebimento ao cliente</b> — assim que a equipe valida o pedido, o cliente recebe por e-mail a confirmação de recebimento, com os itens e quantidades entendidos. Ela mostra que o pedido entrou e foi entendido, sem prometer preço nem prazo — cotação e compromisso de fornecimento continuam sendo respondidos pela equipe.</span></li>
       </ul>
     </div>
     <div class="scope">
@@ -225,6 +225,7 @@ footer{padding:36px 0 48px;color:var(--ink-soft);font-size:.92rem;border-top:1px
       <ul>
         <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>Emissão de nota fiscal</b>, inclusive multilíngue — gap aberto. Quem emite continua sendo o ERP; o SomnIAs entrega o pedido pronto para a nota sair, sem assumir a responsabilidade fiscal.</span></li>
         <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>Higienizar o cadastro de produtos do ERP</b>. Estoque, fiscal e financeiro continuam onde estão — o SomnIAs trabalha com o cadastro como ele é hoje, duplicidades e abreviações incluídas.</span></li>
+        <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>Foto e áudio</b> — ler foto de lista ou áudio de WhatsApp é fase seguinte. No MVP, a entrada é e-mail ou texto: o pedido chega a um e-mail dedicado ou é encaminhado/colado pela equipe na caixa única.</span></li>
         <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>Portal do cliente com catálogo</b> ou portal de vendas (marketplace completo) — é a Fase 2 desenhada abaixo, não entra no escopo nem no orçamento do MVP.</span></li>
         <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>Cotação de preços</b> — responder preço e prazo ao navio continua com a equipe. O SomnIAs entrega o pedido interpretado e casado; a cotação usa esse pedido pronto, mas não é gerada pelo sistema nesta fase.</span></li>
         <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg><span><b>WMS completo</b> — endereçamento, conferência e inventário. A ordem de serviço de separação em PDF já deixa essa evolução preparada, se fizer sentido depois.</span></li>
@@ -258,10 +259,10 @@ footer{padding:36px 0 48px;color:var(--ink-soft);font-size:.92rem;border-top:1px
 <section>
   <div class="position">
     <h2>Uma camada antes do ERP. Não um ERP novo.</h2>
-    <p>O SomnIAs capta e traduz o pedido e entrega pronto para o ERP emitir. Quem hoje é dono de estoque, fiscal e financeiro continua sendo. O caminho principal é a integração com o ERP — e o MVP não depende dela para começar a provar valor.</p>
+    <p>O SomnIAs capta e traduz o pedido e entrega pronto para o ERP emitir. Quem hoje é dono de estoque, fiscal e financeiro continua sendo. No MVP, a entrega é via Excel; a integração direta com o ERP entra se a avaliação mostrar que é viável — e o MVP não depende dela para começar a provar valor.</p>
     <div class="routes">
-      <div class="route"><span class="tag">Caminho principal</span><h3>Integração com o ERP</h3><p>O pedido pronto entra direto no ERP, sem redigitação, pelo canal que ele oferecer — API ou acesso combinado com o TI. Estoque, fiscal e financeiro continuam onde estão.</p></div>
-      <div class="route"><span class="tag">Alternativa</span><h3>Integração via Excel</h3><p>Se o ERP aceitar importação por planilha, a mesma entrega sai em Excel, no padrão dessa importação. Não toca no banco de dados, não depende de permissão de ninguém e já elimina a redigitação. Se o ERP não importar planilha, a integração via API é avaliada antes de qualquer compromisso de prazo.</p></div>
+      <div class="route"><span class="tag">Se for viável</span><h3>Integração direta com o ERP</h3><p>O pedido pronto entra direto no ERP, sem redigitação, pelo canal que ele oferecer — API ou acesso combinado com o TI. Entra no projeto se a avaliação mostrar que é viável, sem travar o começo. Estoque, fiscal e financeiro continuam onde estão.</p></div>
+      <div class="route"><span class="tag">No MVP</span><h3>Integração via Excel</h3><p>Se o ERP aceitar importação por planilha, a mesma entrega sai em Excel, no padrão dessa importação. Não toca no banco de dados, não depende de permissão de ninguém e já elimina a redigitação. Se o ERP não importar planilha, a integração via API é avaliada antes de qualquer compromisso de prazo.</p></div>
     </div>
   </div>
 </section>
@@ -276,7 +277,7 @@ footer{padding:36px 0 48px;color:var(--ink-soft);font-size:.92rem;border-top:1px
     <div class="stat"><div class="big">Tempo por pedido</div><p>Tempo da equipe da chegada do pedido até a ordem de serviço de separação, medido na primeira semana e comparado depois. Meta: cortar pela metade.</p></div>
     <div class="stat"><div class="big">70–80% sem intervenção</div><p>Itens casados com o cadastro sem exame item a item, ao fim do piloto — com no máximo 1–2% de erro nesses itens. 90% é o horizonte depois do piloto. O restante continua passando por uma pessoa — de propósito.</p></div>
   </div>
-  <p style="margin-top:18px">Um limite desta métrica: a emissão da nota continua no ERP. Se parte do teto de 2–3 estiver também no fiscal, e não só na captação, o primeiro número sobe menos que a meta — e os outros dois mostram exatamente onde o tempo continua preso. É para isso que medimos os três juntos.</p>
+  <p style="margin-top:18px">Um limite desta métrica: a emissão da nota continua no ERP e a cotação continua manual. Se parte do teto de 2–3 estiver na cotação ou no fiscal, e não só na captação, o primeiro número sobe menos que a meta — e os outros dois mostram exatamente onde o tempo continua preso. É para isso que medimos os três juntos.</p>
 </section>
 
 <section>
@@ -353,7 +354,7 @@ var ORDERS = [
   }
 ];
 var STEPS = ["Pedido chega","SomnIAs interpreta","De-para + confirmação","Ordem de serviço de separação"];
-var NEXT = ["Interpretar com o SomnIAs","Casar com o cadastro","Gerar ordem de serviço de separação","Integração com o ERP (ou Excel)"];
+var NEXT = ["Interpretar com o SomnIAs","Casar com o cadastro","Gerar ordem de serviço de separação","Integração via Excel"];
 var orderIdx = 0, step = 0, choices = {};
 var stage = document.getElementById('stage');
 var stepsBar = document.getElementById('stepsBar');
@@ -426,8 +427,8 @@ function render(){
     }
     h += '<div class="os-actions"><button class="btn btn-ghost" id="pdfBtn" type="button">Gerar PDF de separação em estoque</button>'
       + '<span class="foot-note">A ordem de serviço sai em PDF para separar e conferir — e deixa o caminho aberto para um WMS depois.</span></div>';
-    h += '<div class="done-box"><h4>Integração com o ERP (ou Excel)</h4><p>O pedido pronto entra no ERP por integração, sem redigitação. Estoque, fiscal e financeiro continuam no ERP; esta camada só captou e traduziu o pedido. Observação: se o ERP não oferecer integração, a mesma entrega pode ser feita via Excel.</p></div>';
-    footNote.textContent = 'Integração com o ERP; via Excel apenas se o ERP não oferecer integração.';
+    h += '<div class="done-box"><h4>Integração via Excel (ou direta com o ERP, se for viável)</h4><p>No MVP, o pedido pronto sai em Excel, no padrão de importação do ERP, sem redigitação. Se a avaliação mostrar viável, a integração passa a ser direta com o ERP. Estoque, fiscal e financeiro continuam no ERP; esta camada só captou e traduziu o pedido.</p></div>';
+    footNote.textContent = 'No MVP, integração via Excel; direta com o ERP se a avaliação mostrar viável.';
   }
   stage.innerHTML = h;
   stage.querySelectorAll('.opt').forEach(function(b){
@@ -506,7 +507,7 @@ function downloadCSV(){
   a.download = 'integracao-erp-ou-excel.csv';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href);}, 2000);
-  footNote.textContent = 'Arquivo de integração gerado (Excel). No MVP real, a integração com o ERP é o caminho principal; o Excel entra se o ERP não oferecer integração.';
+  footNote.textContent = 'Arquivo de integração gerado (Excel). No MVP, a entrega é via Excel; a integração direta com o ERP entra se a avaliação mostrar que é viável.';
 }
 nextBtn.addEventListener('click', function(){
   if(step<3){ step++; render(); }
