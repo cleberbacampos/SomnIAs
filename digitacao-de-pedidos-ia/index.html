@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Captação de pedidos — Sol e Neve | SomnIAs</title>
+<style>
+  :root{
+    --bg:#f4f8fb; --surface:#ffffff; --surface2:#eaf2f8; --ink:#12263a; --muted:#55708a;
+    --line:#d7e4ee; --navy:#0d2b45; --sun:#f2762e; --sun-soft:#fdeee3; --ice:#1b8fb8;
+    --ice-soft:#e3f3f9; --ok:#177a4c; --ok-soft:#e4f4ec; --warn:#9a5b00; --warn-soft:#fdf0d8;
+    --radius:16px; --shadow:0 10px 30px rgba(13,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1622; --surface:#112233; --surface2:#16293d; --ink:#eaf3fa; --muted:#9db6c9;
+      --line:#24394f; --navy:#eaf3fa; --sun:#ff8b4a; --sun-soft:#3a2415; --ice:#4cc0e0;
+      --ice-soft:#12303e; --ok:#4cc98a; --ok-soft:#123527; --warn:#f2b04c; --warn-soft:#38290f;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  a{color:var(--ice)}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    background:linear-gradient(160deg,#0d2b45 0%,#11456b 62%,#1b8fb8 130%);
+    color:#fff; padding:56px 0 48px; position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:""; position:absolute; right:-90px; top:-90px; width:300px; height:300px;
+    border-radius:50%; background:radial-gradient(circle,#f2762e 0%,rgba(242,118,46,0) 68%); opacity:.55;
+  }
+  .brand{font-weight:800; letter-spacing:.02em; font-size:1.05rem; position:relative; z-index:1}
+  .brand span{color:#ffb27d}
+  .brand small{display:block;font-weight:500;color:#bcd7ea;font-size:.85rem;margin-top:2px}
+  h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.12;margin:26px 0 14px;max-width:16em;position:relative;z-index:1}
+  h1 em{font-style:normal;color:#ffb27d}
+  .hero p.lead{font-size:clamp(1.02rem,2.4vw,1.2rem);color:#dcecf7;max-width:38em;margin:0 0 26px;position:relative;z-index:1}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;
+    font-weight:700;text-decoration:none;border:2px solid transparent;min-height:48px;
+  }
+  .btn-sun{background:var(--sun);color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .hero-flow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:34px;position:relative;z-index:1;
+    font-size:.92rem;font-weight:600;color:#dcecf7;
+  }
+  .hero-flow .step{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px}
+  .hero-flow .arrow{color:#ffb27d;font-weight:800}
+
+  section{padding:52px 0 8px}
+  h2{font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.2;margin:0 0 10px;color:var(--navy)}
+  .sub{color:var(--muted);max-width:44em;margin:0 0 26px;font-size:1.02rem}
+
+  /* ---------- demo ---------- */
+  .demo{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .demo-head{padding:20px 22px 0}
+  .demo-head h3{margin:0 0 4px;font-size:1.15rem}
+  .demo-head p{margin:0;color:var(--muted);font-size:.95rem}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:18px 22px 0}
+  .tab{
+    border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem;
+  }
+  .tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{background:var(--ice);border-color:var(--ice);color:#06222e} }
+  .demo-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:0}
+  @media (max-width:820px){ .demo-grid{grid-template-columns:1fr} }
+  .pane{padding:22px}
+  .pane + .pane{border-left:1px solid var(--line)}
+  @media (max-width:820px){ .pane + .pane{border-left:none;border-top:1px solid var(--line)} }
+  .pane h4{margin:0 0 12px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .msg{
+    background:var(--ice-soft);border:1px solid var(--line);border-radius:14px 14px 14px 4px;
+    padding:14px 16px;font-size:1rem;white-space:pre-line;
+  }
+  .msg-meta{color:var(--muted);font-size:.86rem;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th{text-align:left;color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-bottom:2px solid var(--line)}
+  td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.qty{font-weight:800;white-space:nowrap}
+  .code{color:var(--muted);font-size:.82rem;display:block}
+  .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}
+  .badge-ok{background:var(--ok-soft);color:var(--ok)}
+  .badge-warn{background:var(--warn-soft);color:var(--warn)}
+  .badge-info{background:var(--ice-soft);color:var(--ice)}
+  .doubt{
+    margin-top:16px;background:var(--warn-soft);border:1px solid var(--warn);border-radius:14px;padding:14px 16px;
+  }
+  .doubt p{margin:0 0 10px;font-weight:600}
+  .doubt .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{
+    border:1.5px solid var(--warn);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem;
+  }
+  .opt[aria-pressed="true"]{background:var(--warn);color:#fff}
+  .note{margin-top:14px;color:var(--muted);font-size:.92rem}
+  .note strong{color:var(--ink)}
+  .erp-bar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+    padding:18px 22px;border-top:1px solid var(--line);background:var(--surface2);
+  }
+  .btn-erp{
+    background:var(--sun);color:#fff;border:none;border-radius:999px;
+    padding:13px 26px;font-weight:800;font-size:1rem;
+  }
+  .btn-erp:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+  .erp-status{font-size:.95rem;color:var(--muted)}
+  .erp-done{
+    display:none;width:100%;background:var(--ok-soft);border:1px solid var(--ok);
+    border-radius:14px;padding:14px 16px;color:var(--ink);
+  }
+  .erp-done.show{display:block}
+  .erp-done strong{color:var(--ok)}
+  .demo-foot{padding:0 22px 20px;color:var(--muted);font-size:.86rem}
+
+  /* ---------- steps / cards ---------- */
+  .grid{display:grid;gap:16px}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:900px){ .grid-4{grid-template-columns:repeat(2,1fr)} .grid-3{grid-template-columns:1fr} }
+  @media (max-width:620px){ .grid-4,.grid-2{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{margin:0 0 8px;font-size:1.05rem;color:var(--navy)}
+  .card p{margin:0;color:var(--muted);font-size:.96rem}
+  .num{
+    display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+    border-radius:50%;background:var(--sun-soft);color:var(--sun);font-weight:800;margin-bottom:12px;
+  }
+  ul.ticks{list-style:none;margin:0;padding:0}
+  ul.ticks li{padding:7px 0 7px 30px;position:relative;color:var(--muted)}
+  ul.ticks li strong{color:var(--ink)}
+  ul.ticks li::before{
+    content:"✓";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;
+    background:var(--ok-soft);color:var(--ok);font-size:.8rem;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ul.cross li::before{content:"—";background:var(--surface2);color:var(--muted)}
+  .quote{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;font-size:1rem;
+  }
+  .quote .said{font-style:italic}
+  .quote .got{margin-top:10px;color:var(--muted);font-size:.94rem}
+  .quote .got strong{color:var(--ok)}
+
+  .cta{
+    margin:52px 0 0;background:linear-gradient(150deg,#0d2b45,#14507c);color:#fff;
+    border-radius:20px;padding:36px 30px;
+  }
+  .cta h2{color:#fff}
+  .cta p{color:#dcecf7;max-width:42em;margin:0 0 20px}
+  footer{padding:36px 0 44px;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">Somn<span>IAs</span><small>o sistema inteligente da Somnis</small></div>
+    <h1>O pedido chega descrito. <em>Sai digitado no ERP.</em></h1>
+    <p class="lead">
+      Na Sol e Neve, muito pedido nasce de uma descrição: o lojista escreve do jeito dele,
+      o vendedor repassa o que o cliente falou. Hoje alguém para, interpreta e digita item por item.
+      O SomnIAs faz essa leitura — entende a descrição, casa cada item com o cadastro de produtos
+      e entrega o pedido pronto para <strong>integrar direto no ERP</strong>. A equipe só confirma o que tiver dúvida.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-sun" href="#demo">Ver funcionando</a>
+      <a class="btn btn-ghost" href="#mvp">O que entra no MVP</a>
+    </div>
+    <div class="hero-flow" aria-label="Fluxo resumido">
+      <span class="step">Pedido descrito</span><span class="arrow">→</span>
+      <span class="step">Inteligência interpreta</span><span class="arrow">→</span>
+      <span class="step">Equipe confirma a dúvida</span><span class="arrow">→</span>
+      <span class="step">Integra no ERP</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= DEMO ================= -->
+  <section id="demo">
+    <h2>Veja com pedidos do dia a dia</h2>
+    <p class="sub">
+      Três descrições como elas chegam de verdade — com abreviação, apelido de produto,
+      quantidade por extenso e até correção no meio da frase. Escolha um exemplo,
+      resolva a dúvida quando ela aparecer e integre no ERP.
+    </p>
+
+    <div class="demo">
+      <div class="demo-head">
+        <h3>Demonstração — captação de pedidos Sol e Neve</h3>
+        <p>Exemplos ilustrativos com produtos da linha Sol e Neve.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Exemplos de pedido">
+        <button class="tab" role="tab" aria-selected="true" data-ex="0">1 · Lojista no WhatsApp</button>
+        <button class="tab" role="tab" aria-selected="false" data-ex="1">2 · Vendedor repassando</button>
+        <button class="tab" role="tab" aria-selected="false" data-ex="2">3 · Pedido abreviado</button>
+      </div>
+
+      <div class="demo-grid">
+        <div class="pane">
+          <h4>Como o pedido chegou</h4>
+          <div class="msg" id="msgText"></div>
+          <p class="msg-meta" id="msgMeta"></p>
+        </div>
+        <div class="pane">
+          <h4>O que o SomnIAs entendeu</h4>
+          <table>
+            <thead><tr><th>Qtd.</th><th>Produto no cadastro</th><th>Leitura</th></tr></thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+          <div id="doubtBox"></div>
+          <p class="note" id="noteText"></p>
+        </div>
+      </div>
+
+      <div class="erp-bar">
+        <button class="btn-erp" id="erpBtn">Integrar no ERP</button>
+        <span class="erp-status" id="erpStatus"></span>
+        <div class="erp-done" id="erpDone" role="status"></div>
+      </div>
+      <p class="demo-foot">
+        Demonstração: nenhum pedido real é criado aqui. Em produção, o botão grava o pedido
+        no ERP da Sol e Neve pela integração — sem arquivo intermediário, sem redigitar.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= COMO FUNCIONA ================= -->
+  <section>
+    <h2>Como funciona</h2>
+    <p class="sub">Quatro passos, do texto solto ao pedido dentro do ERP.</p>
+    <div class="grid grid-4">
+      <div class="card">
+        <span class="num">1</span>
+        <h3>O pedido é descrito</h3>
+        <p>O lojista ou o vendedor escreve o pedido do jeito que fala — mensagem, texto colado ou descrição ditada para a equipe. Ninguém precisa mudar o hábito.</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span>
+        <h3>A inteligência interpreta</h3>
+        <p>O SomnIAs lê a descrição, separa os itens, entende quantidades e unidades e casa cada item com o produto certo no cadastro da Sol e Neve.</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span>
+        <h3>A equipe confirma a dúvida</h3>
+        <p>Item ambíguo ou não reconhecido não entra no chute: a tela pergunta e a pessoa escolhe. O que está claro, passa direto.</p>
+      </div>
+      <div class="card">
+        <span class="num">4</span>
+        <h3>Integra no ERP</h3>
+        <p>Confirmado, o pedido é gravado no ERP pela integração, com os códigos do cadastro. Daí em diante, o fluxo segue como hoje: separação, faturamento e entrega no sistema de vocês.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= O QUE ENTENDE ================= -->
+  <section>
+    <h2>O que a inteligência entende numa descrição</h2>
+    <p class="sub">Pedido descrito não vem padronizado — e é exatamente aí que a digitação manual consome tempo e gera erro.</p>
+    <div class="grid grid-3">
+      <div class="quote">
+        <div class="said">“manda 10 cx do picolé de coco e 20 pote flocos 1,5”</div>
+        <p class="got"><strong>Entende:</strong> abreviação, unidade (caixa, pote, unidade) e o tamanho citado no meio da frase.</p>
+      </div>
+      <div class="quote">
+        <div class="said">“trinta chocoblito, quinze franblito e dez aurus cookies”</div>
+        <p class="got"><strong>Entende:</strong> quantidade por extenso e o nome pelo qual o produto é conhecido na rua, casando com o cadastro.</p>
+      </div>
+      <div class="quote">
+        <div class="said">“tira o de uva, no lugar põe mais 10 de limão”</div>
+        <p class="got"><strong>Entende:</strong> correção dentro da própria descrição — o item retirado sai, o substituto entra na quantidade certa.</p>
+      </div>
+      <div class="quote">
+        <div class="said">“5 açaí leitinho, 5 açaí com guaraná 500ml”</div>
+        <p class="got"><strong>Entende:</strong> variações do mesmo produto como itens diferentes, sem misturar as linhas.</p>
+      </div>
+      <div class="quote">
+        <div class="said">“10 pic coco… ah, põe mais 5 de coco aí”</div>
+        <p class="got"><strong>Entende:</strong> item repetido na mesma descrição é somado — entra uma linha só, com 15.</p>
+      </div>
+      <div class="quote">
+        <div class="said">“20 pic limão / 20 pic tangerina / 10 choc zero”</div>
+        <p class="got"><strong>Entende:</strong> lista abreviada, item por linha, do jeito que o vendedor anota no bloco.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MVP ================= -->
+  <section id="mvp">
+    <h2>O MVP, direto ao ponto</h2>
+    <p class="sub">
+      Primeira versão enxuta, focada numa coisa só: tirar a digitação manual do caminho
+      entre a descrição do pedido e o ERP.
+    </p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Entra no MVP</h3>
+        <ul class="ticks">
+          <li><strong>Entrada por descrição</strong> — texto do pedido colado ou digitado na tela, do jeito que chegou.</li>
+          <li><strong>Interpretação inteligente</strong> — itens, quantidades e unidades extraídos da descrição.</li>
+          <li><strong>De-para com o cadastro</strong> — cada item casado com o código do produto Sol e Neve.</li>
+          <li><strong>Tela de conferência</strong> — dúvida vira pergunta; nada ambíguo entra sem confirmação humana.</li>
+          <li><strong>Integração com o ERP</strong> — pedido confirmado é gravado direto no ERP, sem arquivo intermediário.</li>
+          <li><strong>Registro completo</strong> — descrição original guardada junto do pedido, com quem confirmou e quando.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fica para depois do MVP</h3>
+        <ul class="ticks cross">
+          <li><strong>Foto do pedido no papel</strong> — o lojista fotografa a anotação e o sistema lê.</li>
+          <li><strong>Áudio</strong> — pedido falado no WhatsApp virando item de pedido.</li>
+          <li><strong>Sugestão pelo histórico</strong> — propor o próximo pedido a partir dos anteriores do cliente.</li>
+          <li><strong>Portal do lojista</strong> — catálogo para o pedido já nascer organizado, sem descrição.</li>
+        </ul>
+        <p style="margin-top:14px">Cada etapa seguinte só entra depois que a anterior provar valor no uso real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTROLE ================= -->
+  <section>
+    <h2>Controle de quem opera</h2>
+    <p class="sub">A inteligência acelera a digitação — quem decide continua sendo a equipe da Sol e Neve.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Nada entra no chute</h3>
+        <p>Item com mais de uma leitura possível, ou fora do cadastro, para na tela de conferência. Sem confirmação, não integra.</p>
+      </div>
+      <div class="card">
+        <h3>Original sempre à vista</h3>
+        <p>A descrição como chegou fica guardada ao lado do pedido interpretado. Conferir qualquer item leva segundos.</p>
+      </div>
+      <div class="card">
+        <h3>O ERP continua mandando</h3>
+        <p>Preço, estoque, separação e faturamento seguem no ERP. O SomnIAs só entrega o pedido digitado e conferido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta">
+    <h2>Vamos testar com pedidos reais?</h2>
+    <p>
+      O teste é simples: pegamos descrições reais de pedidos da Sol e Neve — as mais bagunçadas,
+      do jeito que chegam — e o SomnIAs devolve cada uma interpretada e casada com o cadastro,
+      pronta para integrar no ERP. A gente mede junto o acerto da leitura e o tempo economizado
+      por pedido. Se não convencer, não avança.
+    </p>
+    <a class="btn btn-sun" href="#demo">Rever a demonstração</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>SomnIAs</strong> — o sistema inteligente da Somnis</span>
+    <span>Captação de pedidos por descrição · MVP</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var EXAMPLES = [
+    {
+      meta: "Mensagem de lojista, recebida pela equipe de vendas.",
+      msg: "Bom dia! Manda pra mim:\n10 cx picolé de coco\n5 cx açaí\n20 pote flocos 1,5\n3 cx brigadeiro\nEntrega amanhã cedo, por favor 🙏",
+      items: [
+        { qty:"10 cx", name:"Picolé de Coco", code:"código do cadastro", read:"ok" },
+        { qty:"5 cx",  name:null, code:"", read:"warn", doubt:true },
+        { qty:"20 un", name:"Sorvete Flocos 1,5L", code:"código do cadastro", read:"ok" },
+        { qty:"3 cx",  name:"Picolé de Brigadeiro", code:"código do cadastro", read:"ok" }
+      ],
+      doubt: {
+        question: "“5 cx açaí” — qual açaí o cliente quis?",
+        options: ["Picolé de Açaí", "Açaí c/ Guaraná 1,15L", "Açaí Leitinho 1L"]
+      },
+      note: "<strong>Repare:</strong> três itens entraram direto. Só o “açaí” — que pode ser três produtos — virou pergunta. A observação “entrega amanhã cedo” fica registrada junto do pedido.",
+      erpOrder: "Pedido nº 48.213 gravado no ERP"
+    },
+    {
+      meta: "Vendedor repassando o que o cliente pediu no balcão.",
+      msg: "Cliente pediu trinta chocoblito, quinze franblito, dez aurus cookies e cinco paleta paçoca. Ah, e tira o picolé de uva que ele tinha pedido antes, não quer mais.",
+      items: [
+        { qty:"30 un", name:"Chocoblito", code:"código do cadastro", read:"ok" },
+        { qty:"15 un", name:"Franblito", code:"código do cadastro", read:"ok" },
+        { qty:"10 un", name:"Aurus Cookies", code:"código do cadastro", read:"ok" },
+        { qty:"5 un",  name:"Paleta Paçoca", code:"código do cadastro", read:"ok" }
+      ],
+      doubt: null,
+      note: "<strong>Repare:</strong> quantidade por extenso virou número, e a correção foi obedecida — o picolé de uva <strong>não</strong> entrou no pedido.",
+      erpOrder: "Pedido nº 48.214 gravado no ERP"
+    },
+    {
+      meta: "Anotação abreviada, do bloco do vendedor.",
+      msg: "20 pic limão\n20 pic tangerina\n10 sorv choc zero 1L\n6 açaí leitinho\n12 pic mais leite",
+      items: [
+        { qty:"20 un", name:"Picolé Limão", code:"código do cadastro", read:"ok" },
+        { qty:"20 un", name:"Picolé de Tangerina", code:"código do cadastro", read:"ok" },
+        { qty:"10 un", name:"Sorvete Chocolate Zero 1L", code:"código do cadastro", read:"ok" },
+        { qty:"6 un",  name:"Açaí Leitinho 1L", code:"código do cadastro", read:"ok" },
+        { qty:"12 un", name:"Picolé Mais Leite", code:"código do cadastro", read:"ok" }
+      ],
+      doubt: null,
+      note: "<strong>Repare:</strong> “pic”, “sorv”, “choc zero” — a abreviação de rua casa com o nome completo do cadastro, sem a equipe precisar traduzir.",
+      erpOrder: "Pedido nº 48.215 gravado no ERP"
+    }
+  ];
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var msgText = document.getElementById("msgText");
+  var msgMeta = document.getElementById("msgMeta");
+  var itemsBody = document.getElementById("itemsBody");
+  var doubtBox = document.getElementById("doubtBox");
+  var noteText = document.getElementById("noteText");
+  var erpBtn = document.getElementById("erpBtn");
+  var erpStatus = document.getElementById("erpStatus");
+  var erpDone = document.getElementById("erpDone");
+
+  var current = 0;
+  var resolved = false;
+
+  function badge(kind){
+    if(kind === "ok")   return '<span class="badge badge-ok">entendido</span>';
+    if(kind === "warn") return '<span class="badge badge-warn">confirmar</span>';
+    return '<span class="badge badge-info">confirmado por você</span>';
+  }
+
+  function render(){
+    var ex = EXAMPLES[current];
+    resolved = !ex.doubt;
+    msgText.textContent = ex.msg;
+    msgMeta.textContent = ex.meta;
+    noteText.innerHTML = ex.note;
+    erpDone.className = "erp-done";
+    erpDone.innerHTML = "";
+
+    itemsBody.innerHTML = ex.items.map(function(it){
+      var name = it.name
+        ? it.name + '<span class="code">' + it.code + "</span>"
+        : '<em style="color:var(--warn)">aguardando confirmação…</em>';
+      return "<tr><td class=\"qty\">" + it.qty + "</td><td>" + name + "</td><td>" + badge(it.read) + "</td></tr>";
+    }).join("");
+
+    if(ex.doubt){
+      doubtBox.innerHTML =
+        '<div class="doubt"><p>' + ex.doubt.question + '</p><div class="opts">' +
+        ex.doubt.options.map(function(op){
+          return '<button class="opt" aria-pressed="false" data-op="' + op + '">' + op + "</button>";
+        }).join("") + "</div></div>";
+      Array.prototype.forEach.call(doubtBox.querySelectorAll(".opt"), function(btn){
+        btn.addEventListener("click", function(){ resolveDoubt(btn.getAttribute("data-op")); });
+      });
+    } else {
+      doubtBox.innerHTML = "";
+    }
+    updateErp();
+  }
+
+  function resolveDoubt(choice){
+    var ex = EXAMPLES[current];
+    ex.items.forEach(function(it){
+      if(it.doubt){ it.name = choice; it.code = "código do cadastro"; it.read = "info"; }
+    });
+    resolved = true;
+    itemsBody.innerHTML = ex.items.map(function(it){
+      return "<tr><td class=\"qty\">" + it.qty + "</td><td>" + it.name +
+        '<span class="code">' + it.code + "</span></td><td>" + badge(it.read) + "</td></tr>";
+    }).join("");
+    Array.prototype.forEach.call(doubtBox.querySelectorAll(".opt"), function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-op") === choice ? "true" : "false");
+    });
+    updateErp();
+  }
+
+  function updateErp(){
+    if(resolved){
+      erpBtn.disabled = false;
+      erpStatus.textContent = "Pedido conferido — pronto para gravar no ERP.";
+    } else {
+      erpBtn.disabled = true;
+      erpStatus.textContent = "Resolva a dúvida acima para liberar a integração.";
+    }
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      current = parseInt(tab.getAttribute("data-ex"), 10);
+      /* restaura o exemplo 1 para poder demonstrar de novo */
+      EXAMPLES[0].items[1].name = null;
+      EXAMPLES[0].items[1].read = "warn";
+      render();
+    });
+  });
+
+  erpBtn.addEventListener("click", function(){
+    var ex = EXAMPLES[current];
+    var total = ex.items.length;
+    erpDone.innerHTML = "<strong>✓ " + ex.erpOrder + "</strong> — " + total +
+      " itens com os códigos do cadastro, descrição original anexada. " +
+      "Separação, faturamento e entrega seguem no fluxo atual do ERP.";
+    erpDone.className = "erp-done show";
+    erpStatus.textContent = "Integrado. Sem redigitar nada.";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
