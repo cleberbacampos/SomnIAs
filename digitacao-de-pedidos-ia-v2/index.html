@@ -65,6 +65,30 @@
     .panel{right:0;left:0;bottom:0;width:100%;max-width:100%;max-height:88vh;border-radius:18px 18px 0 0}
     .mascot-btn{right:12px;bottom:12px}
   }
+/* SomnisIA — tokens de marca para sites e documentos */
+:root {
+  --somnis-navy:   #0A2463; /* títulos, wordmark, textos fortes */
+  --somnis-blue:   #1E6FEA; /* cor principal: botões, links, destaques */
+  --somnis-cyan:   #35D0FF; /* detalhes, ícones, gradientes */
+  --somnis-screen: #0B1F5C; /* fundos escuros, rodapé */
+  --somnis-white:  #F5F8FD; /* fundo de páginas e documentos */
+  --somnis-mist:   #DCE5F2; /* bordas, divisórias, cartões */
+  --somnis-slate:  #6B7A99; /* texto secundário, legendas */
+
+  --somnis-gradient: linear-gradient(135deg, var(--somnis-blue), var(--somnis-cyan));
+  --somnis-radius: 14px;
+  --somnis-shadow: 0 8px 24px rgba(10, 36, 99, .12);
+}
+
+
+  .mascot-btn{background:var(--somnis-gradient);box-shadow:var(--somnis-shadow)}
+  .mascot-btn:hover{background:var(--somnis-navy)}
+  .p-head{background:var(--somnis-screen)}
+  .p-head h3{color:#fff}
+  .bubble{background:var(--somnis-white);color:var(--somnis-navy)}
+  .send{background:var(--somnis-blue)} .send:hover{background:var(--somnis-navy)}
+  .confirm{background:var(--somnis-gradient)}
+  .examples button{border-color:var(--somnis-mist);color:var(--somnis-blue)}
 </style>
 </head>
 <body>
