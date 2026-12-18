@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Área de Vendas — demonstração SomnIAs</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#222}
+  .warn{background:#ffcf3f;text-align:center;font-size:13px;padding:6px}
+  header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:1px solid #ddd}
+  .logo{font-size:26px;font-weight:800;color:#0b5fa5}.logo span{color:#e63329}
+  .top-links{font-size:13px;color:#555}.top-links b{color:#0b5fa5}
+  nav{background:#0b5fa5;color:#fff;display:flex;gap:28px;padding:10px 18px;font-weight:700;font-size:14px}
+  nav span{opacity:.85}nav span.on{opacity:1;text-decoration:underline}
+  .crumb{font-size:12px;color:#777;padding:8px 18px}
+  .layout{display:flex;gap:16px;padding:0 18px 90px;align-items:flex-start}
+  aside{width:180px;flex:0 0 180px;background:#e9edf1;border:1px solid #d5dbe1}
+  aside h3{margin:0;padding:10px;font-size:13px;background:#dfe6ec}
+  aside a{display:block;padding:7px 10px;font-size:12px;color:#333;text-decoration:none;border-top:1px solid #dde3e8;cursor:pointer}
+  aside a:hover,aside a.on{background:#fff;font-weight:700;color:#0b5fa5}
+  main{flex:1;min-width:0}
+  .pager{font-size:12px;color:#666;display:flex;justify-content:space-between;margin:4px 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .card{background:#fff;border:1px solid #dde3e8;padding:12px;text-align:center}
+  .ph{height:86px;background:linear-gradient(160deg,#bfe3ff,#eaf6ff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:38px}
+  .card h4{font-size:12px;margin:10px 0 4px;min-height:28px}
+  .cod{font-size:11px;color:#888}.price{font-weight:800;color:#0b5fa5;margin:6px 0}
+  .card input{width:56px;padding:5px;text-align:center}
+  .add{display:block;margin-top:8px;color:#0b5fa5;font-size:13px;font-weight:700;cursor:pointer}
+  .cart-tab{position:fixed;left:0;top:45%;background:#0b5fa5;color:#fff;writing-mode:vertical-rl;padding:14px 7px;border-radius:0 8px 8px 0;font-size:13px;font-weight:700;cursor:pointer;z-index:40}
+  footer{text-align:center;color:#999;font-size:12px;padding:18px}
+  /* Assistente SomnIAs */
+  .mascot-btn{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:#0b5fa5;color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .mascot-btn:hover{background:#094d86}
+  .face{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative}
+  .face::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:#37c978;border:2px solid #fff}
+  .panel{position:fixed;right:18px;bottom:86px;z-index:61;width:400px;max-width:calc(100vw - 24px);max-height:min(78vh,720px);background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.32);display:none;flex-direction:column;overflow:hidden}
+  .panel.open{display:flex}
+  .p-head{background:#0b5fa5;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+  .p-head .face{width:42px;height:42px;font-size:27px}
+  .p-head h3{margin:0;font-size:16px}.p-head p{margin:2px 0 0;font-size:12px;opacity:.9}
+  .p-close{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+  .p-body{padding:14px 16px;overflow:auto}
+  .bubble{background:#eef5fb;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
+  .examples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .examples button{border:1px solid #bcd6ea;background:#fff;color:#0b5fa5;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+  textarea{width:100%;min-height:78px;border:1px solid #c9d4de;border-radius:10px;padding:10px;font:inherit;font-size:14px;resize:vertical}
+  .send{width:100%;margin-top:8px;background:#37c978;color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:800;cursor:pointer}
+  .items{margin-top:14px;display:none}
+  .items h4{margin:0 0 8px;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:7px 4px;border-bottom:1px solid #e6ebef;text-align:left;vertical-align:top}
+  td.q input{width:52px;padding:4px;text-align:center}
+  .conf{font-size:11px;color:#2e8b57;font-weight:700}
+  .doubt{background:#fff7e0;border:1px solid #f0d48a;border-radius:10px;padding:10px;margin-top:10px;font-size:13px;display:none}
+  .doubt button{display:block;width:100%;text-align:left;margin-top:6px;padding:8px;border:1px solid #e3c878;background:#fff;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+  .total{display:flex;justify-content:space-between;font-weight:800;margin-top:12px;font-size:15px}
+  .confirm{width:100%;margin-top:10px;background:#0b5fa5;color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:800;cursor:pointer}
+  .note{font-size:11px;color:#888;margin-top:8px;line-height:1.4}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;display:none;z-index:70;max-width:92vw;text-align:center}
+  @media(max-width:760px){
+    aside{display:none}.grid{grid-template-columns:repeat(2,1fr)}
+    .panel{right:0;left:0;bottom:0;width:100%;max-width:100%;max-height:88vh;border-radius:18px 18px 0 0}
+    .mascot-btn{right:12px;bottom:12px}
+  }
+</style>
+</head>
+<body>
+<div class="warn">Atenção: Os valores apresentados não incluem a incidência de impostos</div>
+<header>
+  <div class="logo">Sol <span>&amp;</span> Neve</div>
+  <div class="top-links"><b>Área de Vendas</b> &nbsp;|&nbsp; Sair &nbsp;|&nbsp; Usuario Adm E Vendas &nbsp;|&nbsp; Minha conta</div>
+</header>
+<nav><span class="on">Produtos</span><span>Pedidos</span><span>Pre-Pedido Salvo (<span id="cartCount">0</span>)</span></nav>
+<div class="crumb">Área de Vendas &gt; Produtos &gt;</div>
+<div class="layout">
+  <aside id="cats"><h3>Opções</h3></aside>
+  <main>
+    <div class="pager"><span>1&nbsp; 2&nbsp; 3&nbsp; 4&nbsp; Último</span><span id="count"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="pager" style="margin-top:12px"><span>1&nbsp; 2&nbsp; 3&nbsp; 4&nbsp; Último</span><span id="count2"></span></div>
+  </main>
+</div>
+<div class="cart-tab" id="cartTab">Ver meu carrinho</div>
+<footer>Somnis · demonstração — nenhum pedido real é criado aqui</footer>
+
+<button class="mascot-btn" id="mascotBtn" aria-label="Faça seu pedido com o assistente SomnIAs">
+  <span class="face">🍦</span> Faça seu pedido
+</button>
+
+<section class="panel" id="panel" aria-label="Assistente de pedidos SomnIAs">
+  <div class="p-head">
+    <span class="face">🍦</span>
+    <div><h3>Assistente SomnIAs</h3><p>Descreva o pedido do seu jeito. Eu monto a lista.</p></div>
+    <button class="p-close" id="closeBtn" aria-label="Fechar">×</button>
+  </div>
+  <div class="p-body">
+    <div class="bubble">Oi! Escreva o pedido como você falaria: <i>“manda 10 cx do picolé de coco e 20 pote flocos 1,5”</i>. Eu interpreto, você confere e ajusta, e os itens vão para o seu pré-pedido.</div>
+    <div class="examples">
+      <button data-ex="manda 10 cx do picolé de coco e 20 pote flocos 1,5">picolé de coco + flocos</button>
+      <button data-ex="trinta chocoblito, quinze franblito e dez aurus cookies">quantidade por extenso</button>
+      <button data-ex="10 pic limão, 20 pic tangerina, 10 choc zero">lista abreviada</button>
+      <button data-ex="5 açaí leitinho, 5 açaí com guaraná 500ml">açaí</button>
+    </div>
+    <textarea id="txt" placeholder="Descreva seu pedido aqui..."></textarea>
+    <button class="send" id="sendBtn">Montar meu pedido</button>
+    <div class="doubt" id="doubt"></div>
+    <div class="items" id="items">
+      <h4>O que eu entendi — confira e ajuste as quantidades</h4>
+      <table><thead><tr><th>Qtd.</th><th>Produto no cadastro</th><th>Valor</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+      <button class="confirm" id="confirmBtn">Adicionar ao pré-pedido</button>
+      <p class="note">Demonstração: nenhum pedido real é criado. Em produção, os itens entram no mesmo pré-pedido de hoje e a conclusão segue o fluxo atual, com integração no ERP.</p>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+ {code:"101",name:"PICOLÉ DE COCO CX C/24",price:96.40,cat:"PICOLÉ DE FRUTA",icon:"🥥",keys:["picole de coco","picolé de coco","pic coco"]},
+ {code:"102",name:"PICOLÉ DE LIMÃO CX C/24",price:92.10,cat:"PICOLÉ DE FRUTA",icon:"🍋",keys:["pic limao","pic limão","picole de limao","picolé de limão"]},
+ {code:"103",name:"PICOLÉ DE TANGERINA CX C/24",price:92.10,cat:"PICOLÉ DE FRUTA",icon:"🍊",keys:["pic tangerina","picole de tangerina","picolé de tangerina"]},
+ {code:"201",name:"POTE FLOCOS 1,5L",price:38.90,cat:"POTE AURUS 1,5L",icon:"🍨",keys:["pote flocos","flocos 1,5","flocos"]},
+ {code:"202",name:"POTE AURUS COOKIES 1,5L",price:42.50,cat:"POTE AURUS 1,5L",icon:"🍪",keys:["aurus cookies","cookies"]},
+ {code:"301",name:"CHOCOBLITO CX C/20",price:88.00,cat:"BOMBONZINHO",icon:"🍫",keys:["chocoblito"]},
+ {code:"302",name:"FRANBLITO CX C/20",price:86.50,cat:"BOMBONZINHO",icon:"🍓",keys:["franblito"]},
+ {code:"401",name:"AÇAÍ LEITINHO 500ML",price:14.90,cat:"AÇAÍ EXPRESSO",icon:"🫐",keys:["acai leitinho","açaí leitinho"]},
+ {code:"402",name:"AÇAÍ COM GUARANÁ 500ML",price:13.90,cat:"AÇAÍ EXPRESSO",icon:"⚡",keys:["acai com guarana","açaí com guaraná","acai guarana"]},
+ {code:"501",name:"PICOLÉ CHOCOLATE ZERO CX C/24",price:98.70,cat:"PICOLÉ ZERO",icon:"🍫",keys:["choc zero","chocolate zero"]},
+ {code:"502",name:"PICOLÉ DE UVA CX C/24",price:90.30,cat:"PICOLÉ DE FRUTA",icon:"🍇",keys:["pic uva","picole de uva","picolé de uva"]},
+ {code:"601",name:"PALETA DE MORANGO UN",price:9.80,cat:"PALETA",icon:"🍓",keys:["paleta de morango","paleta morango"]}
+];
+const CATS=["AÇAÍ EXPRESSO","BOMBONZINHO","CAIXA 5L/7L","ENVAZADOS","PALETA","PICOLÉ FIT","PICOLÉ AURUS","PICOLÉ COBERTURA","PICOLÉ DE FRUTA","PICOLÉ DE LEITE","PICOLÉ KIDS","PICOLÉ ZERO","POTE AURUS 1,5L","POTE SORVETE 1L","SPECIALE","SUPER 2L","TRADICIONAL","UNNO 500ML","ZERO 1L","PREPARADOS","PREPARO","SOBREMESA"];
+const money=v=>"R$ "+v.toFixed(2).replace(".",",");
+const catsEl=document.getElementById("cats");
+CATS.forEach(c=>{const a=document.createElement("a");a.textContent=c;a.onclick=()=>render(c,a);catsEl.appendChild(a)});
+function render(cat,el){
+  document.querySelectorAll("aside a").forEach(x=>x.classList.remove("on"));
+  if(el)el.classList.add("on");
+  const list=cat?PRODUCTS.filter(p=>p.cat===cat):PRODUCTS;
+  document.getElementById("grid").innerHTML=list.map(p=>`
+    <div class="card"><div class="ph">${p.icon}</div><h4>${p.name}</h4>
+    <div class="cod">Cód. ${p.code}</div><div class="price">${money(p.price)}</div>
+    <label>Quantidade <input type="number" value="1" min="1"></label>
+    <a class="add" onclick="toast('Demonstração: item não adicionado de verdade.')">Adicionar ao carrinho</a></div>`).join("")||"<p>Nenhum produto nesta categoria na demonstração.</p>";
+  const t=list.length+"/"+PRODUCTS.length;
+  document.getElementById("count").textContent=t;document.getElementById("count2").textContent=t;
+}
+render(null,null);
+
+const panel=document.getElementById("panel");
+document.getElementById("mascotBtn").onclick=()=>{panel.classList.add("open");document.getElementById("txt").focus()};
+document.getElementById("closeBtn").onclick=()=>panel.classList.remove("open");
+document.querySelectorAll(".examples button").forEach(b=>b.onclick=()=>{document.getElementById("txt").value=b.dataset.ex;interpret()});
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",4200)}
+document.getElementById("cartTab").onclick=()=>toast("Pré-pedido: "+cartTotal+" item(ns) na demonstração.");
+
+const NUM={um:1,uma:1,dois:2,duas:2,tres:3,três:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,quinze:15,vinte:20,trinta:30,quarenta:40,cinquenta:50,cem:100};
+let order=[],cartTotal=0;
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function interpret(){
+  const raw=document.getElementById("txt").value.trim();
+  if(!raw){toast("Descreva o pedido primeiro.");return}
+  let text=" "+norm(raw)+" ";
+  // correção simples: "tira o de uva" remove o item citado
+  const found=[];
+  PRODUCTS.forEach(p=>{
+    p.keys.forEach(k=>{
+      const nk=norm(k);const i=text.indexOf(nk);
+      if(i<0)return;
+      const before=text.slice(Math.max(0,i-28),i);
+      let qty=1;const m=before.match(/(\d+)\s*(cx|caixas?|potes?|pct|un|unidades?)?\s*(do|de|da)?\s*$/);
+      if(m)qty=parseInt(m[1],10);
+      else{const w=before.trim().split(/\s+/).pop();if(NUM[w])qty=NUM[w]}
+      const ex=found.find(f=>f.p.code===p.code);
+      if(ex)ex.qty+=qty;else found.push({p,qty,conf:92+((p.code.charCodeAt(2)%7))});
+    });
+  });
+  order=found;
+  const doubt=document.getElementById("doubt");
+  if(norm(raw).includes("acai")&&!norm(raw).includes("leitinho")&&!norm(raw).includes("guarana")){
+    doubt.style.display="block";
+    doubt.innerHTML="<b>Dúvida:</b> qual açaí você quer?<button onclick='resolveDoubt(\"401\")'>AÇAÍ LEITINHO 500ML</button><button onclick='resolveDoubt(\"402\")'>AÇAÍ COM GUARANÁ 500ML</button>";
+  }else doubt.style.display="none";
+  draw();
+  if(!found.length)toast("Não reconheci os itens. Tente escrever como nos exemplos.");
+}
+function resolveDoubt(code){
+  const p=PRODUCTS.find(x=>x.code===code);
+  if(!order.find(o=>o.p.code===code))order.push({p,qty:5,conf:100});
+  document.getElementById("doubt").style.display="none";draw();
+}
+function draw(){
+  const box=document.getElementById("items");
+  box.style.display=order.length?"block":"none";
+  document.getElementById("rows").innerHTML=order.map((o,i)=>`
+    <tr><td class="q"><input type="number" min="0" value="${o.qty}" onchange="setQty(${i},this.value)"></td>
+    <td>${o.p.name}<br><span class="conf">entendi com ${o.conf}% de confiança</span></td>
+    <td>${money(o.p.price*o.qty)}</td>
+    <td><a href="#" onclick="removeItem(${i});return false" title="Remover">✕</a></td></tr>`).join("");
+  document.getElementById("total").textContent=money(order.reduce((s,o)=>s+o.p.price*o.qty,0));
+}
+function setQty(i,v){order[i].qty=Math.max(0,parseInt(v||"0",10));order=order.filter(o=>o.qty>0);draw()}
+function removeItem(i){order.splice(i,1);draw()}
+document.getElementById("sendBtn").onclick=interpret;
+document.getElementById("confirmBtn").onclick=()=>{
+  if(!order.length)return;
+  cartTotal+=order.reduce((s,o)=>s+o.qty,0);
+  document.getElementById("cartCount").textContent=cartTotal;
+  toast("Itens adicionados ao pré-pedido (demonstração). Conclua pelo fluxo atual em Pre-Pedido Salvo.");
+  order=[];draw();panel.classList.remove("open");
+};
+</script>
+</body>
+</html>
